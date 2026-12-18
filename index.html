@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lakhvir Singh — Image Editing QA Specialist Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Base typography and custom scrollbar */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid background */
+    .bg-grid {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Custom Before/After Slider Styles */
+    .ba-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      border-radius: 1rem;
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ba-after-wrapper {
+      clip-path: inset(0 0 0 50%);
+      will-change: clip-path;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #38bdf8;
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      z-index: 20;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.75);
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Defect marker pulse animation */
+    @keyframes markerPulse {
+      0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+      70% { transform: translate(-50%, -50%) scale(1.06); box-shadow: 0 0 0 12px rgba(244, 63, 94, 0); }
+      100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .defect-marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      animation: markerPulse 2.2s infinite;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .defect-marker.active {
+      background-color: #38bdf8 !important;
+      border-color: #ffffff !important;
+      color: #0f172a !important;
+      animation: none;
+      transform: translate(-50%, -50%) scale(1.18);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-grid antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-bold text-slate-100 tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-slate-950 font-extrabold text-sm">LS</span>
+        <span class="hidden sm:inline">Lakhvir Singh</span>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium text-slate-300">
+        <a href="#retouching" class="hover:text-sky-400 transition-colors">Retouching</a>
+        <a href="#compositing" class="hover:text-sky-400 transition-colors">Compositing</a>
+        <a href="#qa-inspector" class="hover:text-sky-400 transition-colors">QA Inspector</a>
+        <a href="#design" class="hover:text-sky-400 transition-colors hidden md:inline">Design</a>
+        <a href="mailto:006lakhvirrajput@gmail.com" class="px-3.5 py-2 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-500 hover:text-slate-950 transition-all">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-24">
+
+    <!-- 1. Hero Section -->
+    <section class="pt-14 pb-16 md:pt-20 md:pb-24 border-b border-slate-800/70">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Available for Remote Work • Turing Image Editing QA Application
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Lakhvir Singh
+        </h1>
+        <p class="mt-3 text-lg sm:text-xl md:text-2xl font-medium bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+          Image Editing QA Specialist | AI Visual Producer | Data Analyst
+        </p>
+
+        <!-- Contact Strip -->
+        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
+          <a href="mailto:006lakhvirrajput@gmail.com" class="inline-flex items-center gap-2 hover:text-sky-400 transition-colors">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            006lakhvirrajput@gmail.com
+          </a>
+          <span class="inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Remote (IST / GMT+5:30)
+          </span>
+        </div>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl">
+          Detail-oriented visual quality specialist with <strong class="text-white font-semibold">3 years of experience</strong> across photo retouching, visual compositing, AI image/video generation, and applying structured Image QA rubrics. Proven remote contributor across global AI evaluation platforms including <span class="text-slate-100">Peroptyx AI</span>, <span class="text-slate-100">OneForma</span>, <span class="text-slate-100">Alignerr</span>, and <span class="text-slate-100">Handshake AI</span>.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#retouching" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-sky-500/20 inline-flex items-center gap-2">
+            Explore Case Studies
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#qa-inspector" class="px-6 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold text-sm transition-all inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            QA Methodology & Inspector
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-bold text-white">3+ Years</div>
+          <div class="text-xs text-slate-400 mt-1">Retouching, Art Direction & QA</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-bold text-sky-400">4 Platforms</div>
+          <div class="text-xs text-slate-400 mt-1">Peroptyx, OneForma, Alignerr, Handshake</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-bold text-emerald-400">QA Precision</div>
+          <div class="text-xs text-slate-400 mt-1">Artifacts, Masks & Color Grading</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="text-2xl font-bold text-indigo-400">Trilingual</div>
+          <div class="text-xs text-slate-400 mt-1">English, Hindi & Punjabi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Before & After Photo Retouching Slider -->
+    <section id="retouching" class="py-16 md:py-20 border-b border-slate-800/70 scroll-mt-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Case Study 01</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Photo Retouching & Color Grading</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Drag the interactive slider left or right to compare the raw, flat studio capture (<strong class="text-slate-200">Before</strong>) with the balanced, color-graded final output (<strong class="text-slate-200">After</strong>).
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg self-start">
+          <span>↔ Drag handle to compare</span>
+        </div>
+      </div>
+
+      <!-- Slider Container -->
+      <div class="p-2 sm:p-3 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl">
+        <div id="baContainer" class="ba-container bg-slate-950">
+          <!-- BEFORE Layer (Dull, low contrast, harsh shadows, slight warm cast) -->
+          <div class="ba-layer" style="filter: saturate(0.45) contrast(0.82) brightness(0.76) sepia(0.22);">
+            <svg viewBox="0 0 1200 675" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="50%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#111827"/>
+                </linearGradient>
+                <radialGradient id="studioRim" cx="65%" cy="35%" r="48%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                  <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.1"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="keyLight" cx="42%" cy="38%" r="36%">
+                  <stop offset="0%" stop-color="#fde68a" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="28%" stop-color="#334155"/>
+                  <stop offset="52%" stop-color="#94a3b8"/>
+                  <stop offset="78%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#020617"/>
+                </linearGradient>
+                <linearGradient id="goldCap" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#92400e"/>
+                  <stop offset="45%" stop-color="#fbbf24"/>
+                  <stop offset="75%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#78350f"/>
+                </linearGradient>
+                <linearGradient id="tableGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#020617"/>
+                </linearGradient>
+              </defs>
+              <!-- Studio Backdrop -->
+              <rect width="1200" height="675" fill="url(#bgGrad)"/>
+              <rect width="1200" height="675" fill="url(#studioRim)"/>
+              <rect width="1200" height="675" fill="url(#keyLight)"/>
+              <!-- Backdrop Light Bokeh -->
+              <circle cx="240" cy="190" r="85" fill="#38bdf8" opacity="0.08"/>
+              <circle cx="940" cy="160" r="120" fill="#fbbf24" opacity="0.07"/>
+              <circle cx="880" cy="310" r="50" fill="#818cf8" opacity="0.1"/>
+              <!-- Studio Pedestal Table -->
+              <rect x="0" y="490" width="1200" height="185" fill="url(#tableGrad)"/>
+              <line x1="0" y1="490" x2="1200" y2="490" stroke="#475569" stroke-width="1.5" opacity="0.5"/>
+              <!-- Cast Shadow -->
+              <ellipse cx="620" cy="520" rx="190" ry="26" fill="#000000" opacity="0.72"/>
+              <!-- Geometric Studio Props -->
+              <rect x="330" y="430" width="110" height="90" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+              <rect x="345" y="410" width="80" height="20" rx="3" fill="#334155"/>
+              <!-- Product Bottle Silhouette (High-End Studio Photography Subject) -->
+              <g transform="translate(510, 145)">
+                <!-- Cap -->
+                <rect x="52" y="0" width="76" height="58" rx="8" fill="url(#goldCap)"/>
+                <rect x="60" y="6" width="14" height="46" rx="3" fill="#fef3c7" opacity="0.45"/>
+                <!-- Neck -->
+                <rect x="64" y="58" width="52" height="28" fill="#1e293b"/>
+                <rect x="64" y="58" width="52" height="5" fill="#fbbf24" opacity="0.6"/>
+                <!-- Glass Body -->
+                <rect x="12" y="86" width="156" height="275" rx="22" fill="url(#bottleGrad)" stroke="#64748b" stroke-width="1.5"/>
+                <!-- Specular Glass Highlights -->
+                <rect x="28" y="102" width="18" height="240" rx="9" fill="#e2e8f0" opacity="0.28"/>
+                <rect x="138" y="102" width="10" height="240" rx="5" fill="#38bdf8" opacity="0.32"/>
+                <!-- Label -->
+                <rect x="34" y="155" width="112" height="145" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+                <text x="90" y="205" fill="#fbbf24" font-family="Inter, sans-serif" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="3">AURA</text>
+                <line x1="58" y1="218" x2="122" y2="218" stroke="#64748b" stroke-width="1"/>
+                <text x="90" y="242" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" letter-spacing="2">STUDIO NO. 04</text>
+                <text x="90" y="272" fill="#94a3b8" font-family="Inter, sans-serif" font-size="8" text-anchor="middle">100 ML • 3.4 FL.OZ</text>
+              </g>
+              <!-- Reflection under bottle -->
+              <rect x="522" y="512" width="156" height="60" rx="18" fill="#38bdf8" opacity="0.08"/>
+              <!-- Dust / Noise Dots simulated on Before only via filter + subtle layer -->
+            </svg>
+            <!-- Badge -->
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-950/85 border border-slate-700 text-slate-300 text-xs font-semibold tracking-wide backdrop-blur-sm">BEFORE • RAW FLAT</span>
+          </div>
+
+          <!-- AFTER Layer (Clipped by slider: sharp, balanced exposure, vibrant color grade) -->
+          <div id="baAfterWrapper" class="ba-layer ba-after-wrapper" style="filter: saturate(1.25) contrast(1.14) brightness(1.08);">
+            <svg viewBox="0 0 1200 675" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgGradAfter" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="50%" stop-color="#1e293b"/>
+                  <stop offset="100%" stop-color="#020617"/>
+                </linearGradient>
+                <radialGradient id="studioRimAfter" cx="65%" cy="35%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
+                  <stop offset="60%" stop-color="#0ea5e9" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="keyLightAfter" cx="42%" cy="38%" r="40%">
+                  <stop offset="0%" stop-color="#fde68a" stop-opacity="0.38"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="1200" height="675" fill="url(#bgGradAfter)"/>
+              <rect width="1200" height="675" fill="url(#studioRimAfter)"/>
+              <rect width="1200" height="675" fill="url(#keyLightAfter)"/>
+              <circle cx="240" cy="190" r="85" fill="#38bdf8" opacity="0.16"/>
+              <circle cx="940" cy="160" r="120" fill="#fbbf24" opacity="0.14"/>
+              <circle cx="880" cy="310" r="50" fill="#818cf8" opacity="0.18"/>
+              <rect x="0" y="490" width="1200" height="185" fill="#090d16"/>
+              <line x1="0" y1="490" x2="1200" y2="490" stroke="#38bdf8" stroke-width="1.5" opacity="0.35"/>
+              <ellipse cx="600" cy="518" rx="170" ry="20" fill="#000000" opacity="0.55"/>
+              <rect x="330" y="430" width="110" height="90" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+              <rect x="345" y="410" width="80" height="20" rx="3" fill="#475569"/>
+              <g transform="translate(510, 145)">
+                <rect x="52" y="0" width="76" height="58" rx="8" fill="url(#goldCap)"/>
+                <rect x="60" y="6" width="14" height="46" rx="3" fill="#fef3c7" opacity="0.65"/>
+                <rect x="64" y="58" width="52" height="28" fill="#1e293b"/>
+                <rect x="64" y="58" width="52" height="5" fill="#fbbf24" opacity="0.9"/>
+                <rect x="12" y="86" width="156" height="275" rx="22" fill="url(#bottleGrad)" stroke="#94a3b8" stroke-width="1.8"/>
+                <rect x="28" y="102" width="18" height="240" rx="9" fill="#ffffff" opacity="0.38"/>
+                <rect x="138" y="102" width="10" height="240" rx="5" fill="#38bdf8" opacity="0.55"/>
+                <rect x="34" y="155" width="112" height="145" rx="6" fill="#0b1120" stroke="#fbbf24" stroke-width="1.6"/>
+                <text x="90" y="205" fill="#fde68a" font-family="Inter, sans-serif" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="3">AURA</text>
+                <line x1="58" y1="218" x2="122" y2="218" stroke="#fbbf24" stroke-width="1" opacity="0.7"/>
+                <text x="90" y="242" fill="#f8fafc" font-family="Inter, sans-serif" font-size="9" font-weight="600" text-anchor="middle" letter-spacing="2">STUDIO NO. 04</text>
+                <text x="90" y="272" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="8" text-anchor="middle">100 ML • 3.4 FL.OZ</text>
+              </g>
+              <rect x="522" y="512" width="156" height="60" rx="18" fill="#38bdf8" opacity="0.18"/>
+            </svg>
+            <!-- Badge -->
+            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-sky-500/90 text-slate-950 text-xs font-bold tracking-wide shadow-lg">AFTER • GRADED &amp; SHARP</span>
+          </div>
+
+          <!-- Draggable Handle -->
+          <div id="baHandle" class="ba-handle" role="slider" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <div class="ba-knob">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QA Breakdown Card -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Issue Identified
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Underexposed raw capture with muddy midtones, harsh off-center shadow falloff, desaturated specular highlights, and slight warm/sepia color cast.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="flex items-center gap-2 text-sky-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span> Fix Applied
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Balanced exposure curve, normalized white balance, lifted rim lighting and glass reflections, softened pedestal cast shadow, and applied crisp micro-contrast.
+          </p>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+          <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> QA Check
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Inspected at 200% zoom: verified zero edge haloing around cap/glass silhouette, natural reflection falloff, legible label typography, and artifact-free gradient skies.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Visual Compositing & AI Storytelling Case Study -->
+    <section id="compositing" class="py-16 md:py-20 border-b border-slate-800/70 scroll-mt-16">
+      <div class="mb-8">
+        <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Case Study 02</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Visual Compositing & AI Storytelling</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+          <strong class="text-slate-200">Serialized Visual Adaptations</strong> (<span class="text-sky-400">@hassae_khediyan</span> &amp; <span class="text-sky-400">@aigeminicraft4u</span>) — 1974 / pre-1947 Amritsar novel adaptation &amp; stylized 3D miniature scenes crafted with strict visual continuity.
+        </p>
+      </div>
+
+      <!-- 3 Stylized Visual Frames -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Frame 1: 1974 Amritsar Dusk -->
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] w-full relative overflow-hidden">
+            <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e1b4b"/>
+                  <stop offset="55%" stop-color="#7c2d12"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#duskSky)"/>
+              <circle cx="200" cy="185" r="46" fill="#fef3c7" opacity="0.85"/>
+              <!-- Heritage arches silhouette -->
+              <rect x="0" y="190" width="400" height="110" fill="#0f0a0a"/>
+              <path d="M40 190 V135 Q70 95 100 135 V190 Z" fill="#1c1917"/>
+              <path d="M120 190 V120 Q160 75 200 120 V190 Z" fill="#1c1917"/>
+              <path d="M220 190 V130 Q260 88 300 130 V190 Z" fill="#1c1917"/>
+              <rect x="315" y="110" width="45" height="80" fill="#1c1917"/>
+              <!-- Warm window lights -->
+              <rect x="152" y="138" width="16" height="22" rx="2" fill="#fbbf24" opacity="0.8"/>
+              <rect x="252" y="142" width="16" height="22" rx="2" fill="#fbbf24" opacity="0.7"/>
+              <rect x="0" y="245" width="400" height="55" fill="#020617" opacity="0.6"/>
+            </svg>
+            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded bg-black/70 text-amber-300 text-[11px] font-semibold">FRAME 01 • 1974 DUSK</span>
+          </div>
+          <div class="p-4 flex-1">
+            <h3 class="text-sm font-bold text-white">Pre-1947 Amritsar Heritage Mood</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Warm golden-hour lighting matched to period architecture with subtle film-grain atmosphere for narrative cohesion.</p>
+          </div>
+        </div>
+
+        <!-- Frame 2: Character Continuity -->
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] w-full relative overflow-hidden">
+            <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="charBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#1e293b"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#charBg)"/>
+              <!-- Split scene frame grid -->
+              <rect x="18" y="34" width="112" height="190" rx="8" fill="#1e1b4b" stroke="#38bdf8" stroke-width="1.2"/>
+              <circle cx="74" cy="98" r="24" fill="#fde68a" opacity="0.85"/>
+              <path d="M46 195 Q74 132 102 195 Z" fill="#0f172a"/>
+              <rect x="144" y="34" width="112" height="190" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+              <circle cx="200" cy="98" r="24" fill="#fde68a" opacity="0.85"/>
+              <path d="M172 195 Q200 132 228 195 Z" fill="#1e293b"/>
+              <rect x="270" y="34" width="112" height="190" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2"/>
+              <circle cx="326" cy="98" r="24" fill="#fde68a" opacity="0.85"/>
+              <path d="M298 195 Q326 132 354 195 Z" fill="#0f172a"/>
+              <!-- Continuity bar -->
+              <line x1="20" y1="252" x2="380" y2="252" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="200" y="274" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle">IDENTITY &amp; LIGHTING LOCK VERIFIED</text>
+            </svg>
+            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded bg-black/70 text-sky-300 text-[11px] font-semibold">FRAME 02 • CONTINUITY</span>
+          </div>
+          <div class="p-4 flex-1">
+            <h3 class="text-sm font-bold text-white">Consistent Character Features</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Cross-checked facial proportions, wardrobe colors, and key-light angles across sequential episode panels.</p>
+          </div>
+        </div>
+
+        <!-- Frame 3: 3D Miniature Diorama -->
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden flex flex-col">
+          <div class="aspect-[4/3] w-full relative overflow-hidden">
+            <svg viewBox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="isoGlow" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#090d16" stop-opacity="1"/>
+                </radialGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#isoGlow)"/>
+              <!-- Isometric Miniature Base -->
+              <polygon points="200,85 320,145 200,205 80,145" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+              <polygon points="80,145 200,205 200,235 80,175" fill="#0f172a"/>
+              <polygon points="200,205 320,145 320,175 200,235" fill="#111827"/>
+              <!-- Tiny Block Buildings -->
+              <polygon points="150,120 190,100 230,120 190,140" fill="#38bdf8" opacity="0.8"/>
+              <polygon points="150,120 190,140 190,170 150,150" fill="#0284c7"/>
+              <polygon points="190,140 230,120 230,150 190,170" fill="#0369a1"/>
+              <!-- Accent Cube -->
+              <polygon points="235,148 260,136 285,148 260,160" fill="#fbbf24"/>
+              <polygon points="235,148 260,160 260,178 235,166" fill="#d97706"/>
+              <polygon points="260,160 285,148 285,166 260,178" fill="#b45309"/>
+            </svg>
+            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded bg-black/70 text-indigo-300 text-[11px] font-semibold">FRAME 03 • 3D MINIATURE</span>
+          </div>
+          <div class="p-4 flex-1">
+            <h3 class="text-sm font-bold text-white">Isometric 3D Scene Blending</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Integrated stylized AI miniatures with clean text overlays, depth-of-field cues, and balanced vignette contrast.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- QA Focus & Tools Bar -->
+      <div class="mt-6 p-5 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="text-sm text-slate-300">
+          <span class="font-semibold text-white">QA Focus:</span> Period-accurate lighting, consistent character features across scenes, and seamless blending of AI-generated assets with text/overlays.
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">Canva</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">CapCut</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">InShot</span>
+          <span class="px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 text-xs font-medium border border-indigo-500/30">AI Image Gen Tools</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Image QA & Defect Spotting Interactive Inspector -->
+    <section id="qa-inspector" class="py-16 md:py-20 border-b border-slate-800/70 scroll-mt-16">
+      <div class="mb-8">
+        <span class="text-xs font-semibold uppercase tracking-widest text-rose-400">Case Study 03 • Interactive QA</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Image QA &amp; Defect Spotting Inspector</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-3xl">
+          Click any numbered defect badge (<strong class="text-rose-400">1–4</strong>) on the sample composite below to inspect the exact visual anomaly, severity rating, and QA verdict.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Interactive Annotated Canvas -->
+        <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl">
+          <svg viewBox="0 0 800 500" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="qaBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="60%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <!-- Simulated banding stripes for defect 4 -->
+              <linearGradient id="bandingGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35"/>
+                <stop offset="25%" stop-color="#0369a1" stop-opacity="0.2"/>
+                <stop offset="50%" stop-color="#0284c7" stop-opacity="0.35"/>
+                <stop offset="75%" stop-color="#0c4a6e" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.35"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#qaBg)"/>
+            <!-- Banding area top-right -->
+            <rect x="520" y="20" width="260" height="150" fill="url(#bandingGrad)"/>
+            <!-- Horizon / Floor -->
+            <rect x="0" y="340" width="800" height="160" fill="#0f172a"/>
+            <line x1="0" y1="340" x2="800" y2="340" stroke="#475569" stroke-width="1"/>
+            <!-- Main Light Source Indicator -->
+            <circle cx="110" cy="80" r="38" fill="#fde68a" opacity="0.2"/>
+            <circle cx="110" cy="80" r="14" fill="#fef3c7" opacity="0.8"/>
+
+            <!-- Subject Silhouette with subtle halo (Defect 1) -->
+            <g transform="translate(275, 110)">
+              <!-- Bad white halo around hair/shoulders -->
+              <path d="M90 10 C45 10, 28 55, 34 100 L15 225 L165 225 L146 100 C152 55, 135 10, 90 10 Z" fill="none" stroke="#e2e8f0" stroke-width="7" opacity="0.45"/>
+              <!-- Actual figure -->
+              <circle cx="90" cy="56" r="34" fill="#475569"/>
+              <path d="M34 225 C34 140, 55 102, 90 102 C125 102, 146 140, 146 225 Z" fill="#334155"/>
+              <!-- Distorted geometry hand/prop (Defect 3) -->
+              <rect x="148" y="138" width="58" height="32" rx="6" transform="rotate(-14 148 138)" fill="#64748b" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+            </g>
+
+            <!-- Missing/Wrong-direction shadow (Defect 2) -->
+            <ellipse cx="265" cy="360" rx="75" ry="14" fill="#000000" opacity="0.55"/>
+            <text x="20" y="480" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">SAMPLE AI COMPOSITE • QA AUDIT LAYER</text>
+          </svg>
+
+          <!-- Interactive Marker Buttons 1-4 -->
+          <button data-defect="0" class="defect-marker active w-8 h-8 rounded-full bg-rose-500 border-2 border-white text-white font-bold text-xs flex items-center justify-center cursor-pointer" style="left: 39%; top: 28%;" aria-label="Inspect defect 1">1</button>
+          <button data-defect="1" class="defect-marker w-8 h-8 rounded-full bg-rose-500 border-2 border-white text-white font-bold text-xs flex items-center justify-center cursor-pointer" style="left: 33%; top: 72%;" aria-label="Inspect defect 2">2</button>
+          <button data-defect="2" class="defect-marker w-8 h-8 rounded-full bg-rose-500 border-2 border-white text-white font-bold text-xs flex items-center justify-center cursor-pointer" style="left: 56%; top: 53%;" aria-label="Inspect defect 3">3</button>
+          <button data-defect="3" class="defect-marker w-8 h-8 rounded-full bg-rose-500 border-2 border-white text-white font-bold text-xs flex items-center justify-center cursor-pointer" style="left: 81%; top: 19%;" aria-label="Inspect defect 4">4</button>
+        </div>
+
+        <!-- QA Verdict Panel -->
+        <div class="lg:col-span-5 rounded-2xl bg-slate-900/90 border border-slate-800 p-6 shadow-xl">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">QA Verdict Panel</span>
+            <span id="qaSeverityBadge" class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold">Severity: High</span>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex items-center gap-2.5">
+              <span id="qaDefectNum" class="w-7 h-7 rounded-lg bg-sky-500 text-slate-950 font-extrabold text-sm flex items-center justify-center">1</span>
+              <h3 id="qaDefectTitle" class="text-lg font-bold text-white leading-snug">Edge Bleeding &amp; Mask Haloing</h3>
+            </div>
+
+            <div class="mt-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Verdict Status</div>
+              <div id="qaVerdictText" class="text-sm font-semibold text-rose-100 mt-1">Rejected — Flagged for manual mask refinement</div>
+            </div>
+
+            <div class="mt-4 space-y-3 text-sm">
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Observation</div>
+                <p id="qaObservation" class="text-slate-300 mt-1 leading-relaxed">
+                  Bright 4–6px fringe visible along the subject's hair and shoulder contour from an automated background removal pass against a darker backdrop.
+                </p>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Recommended Fix</div>
+                <p id="qaRecommendation" class="text-slate-300 mt-1 leading-relaxed">
+                  Contract selection mask by 1–2px, apply subtle color decontamination, and feather hair edges naturally to match ambient light.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Switcher Tabs -->
+          <div class="mt-6 pt-4 border-t border-slate-800 grid grid-cols-4 gap-2">
+            <button data-defect="0" class="qa-tab py-1.5 rounded-lg bg-sky-500/20 border border-sky-500/50 text-sky-300 text-xs font-semibold cursor-pointer">Defect 1</button>
+            <button data-defect="1" class="qa-tab py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-700 cursor-pointer">Defect 2</button>
+            <button data-defect="2" class="qa-tab py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-700 cursor-pointer">Defect 3</button>
+            <button data-defect="3" class="qa-tab py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-700 cursor-pointer">Defect 4</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Event & Promotional Graphic Design Case Study -->
+    <section id="design" class="py-16 md:py-20 border-b border-slate-800/70 scroll-mt-16">
+      <div class="mb-8">
+        <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Case Study 04</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Event &amp; Promotional Graphic Design</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          <strong class="text-slate-200">Badminton Competition 2026 Promotional Materials</strong> — Yadavindra Department of Engineering.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Poster Preview Card -->
+        <div class="md:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-gradient-to-br from-emerald-950 via-slate-900 to-indigo-950 p-6 sm:p-8 text-center relative">
+            <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold tracking-widest uppercase mb-4">
+              Yadavindra Dept. of Engineering
+            </div>
+            <!-- Stylized Shuttlecock SVG -->
+            <div class="w-16 h-16 mx-auto my-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 flex items-center justify-center">
+              <svg class="w-10 h-10 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="18" r="3"/>
+                <path d="M9.5 16L6 5l4 3 2-5 2 5 4-3-3.5 11"/>
+              </svg>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase leading-none mt-3">
+              Badminton<br><span class="text-emerald-400">Championship</span>
+            </h3>
+            <div class="mt-3 text-4xl font-black tracking-widest text-white/90">2026</div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs text-slate-300 font-medium">
+              <span>SINGLES &amp; DOUBLES</span>
+              <span class="text-emerald-300 font-bold">OPEN ENTRY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design QA Breakdown -->
+        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h4 class="text-sm font-bold text-white">Layout Hierarchy</h4>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Clear Z-pattern eye flow leading from department crest to event title, year, and registration callouts without visual clutter.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h4 class="text-sm font-bold text-white">Typography Contrast</h4>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Bold geometric sans-serif headings paired with WCAG-friendly high-contrast text ratios for rapid mobile readability.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h4 class="text-sm font-bold text-white">Color Harmony</h4>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Athletic emerald accent balanced against deep slate-indigo backdrop to evoke energy while keeping typography razor-sharp.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-900/70 border border-slate-800">
+            <h4 class="text-sm font-bold text-white">Export Sharpness</h4>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Verified clean vector edges and crisp 300 DPI / sRGB digital export settings to prevent social media compression blur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Core Skills & Experience Strip -->
+    <section class="pt-16">
+      <h2 class="text-xl font-bold text-white mb-5">Core Skills &amp; Competencies</h2>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium">Photo Retouching</span>
+        <span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium">Visual Compositing</span>
+        <span class="px-3.5 py-2 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-medium">Image QA Rubrics</span>
+        <span class="px-3.5 py-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-medium">AI Artifact Detection</span>
+        <span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium">Color Grading</span>
+        <span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium">Canva</span>
+        <span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium">CapCut</span>
+        <span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium">SQL</span>
+        <span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium">Python</span>
+        <span class="px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs sm:text-sm font-medium">Bilingual (Punjabi, Hindi, English)</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#060910] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs sm:text-sm text-slate-400">
+        © 2026 <strong class="text-slate-200">Lakhvir Singh</strong>. Crafted for Remote Image Editing QA &amp; Visual Production.
+      </p>
+      <a href="mailto:006lakhvirrajput@gmail.com" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition-all">
+        Email: 006lakhvirrajput@gmail.com
+      </a>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // 1. Before & After Drag Slider Logic (supports mouse, touch & keyboard)
+    (function initBeforeAfterSlider() {
+      const container = document.getElementById('baContainer');
+      const afterWrapper = document.getElementById('baAfterWrapper');
+      const handle = document.getElementById('baHandle');
+      if (!container || !afterWrapper || !handle) return;
+
+      let isDragging = false;
+      let currentPercent = 50;
+
+      function setSlider(percent) {
+        currentPercent = Math.max(0, Math.min(100, percent));
+        afterWrapper.style.clipPath = `inset(0 0 0 ${currentPercent}%)`;
+        handle.style.left = `${currentPercent}%`;
+        handle.setAttribute('aria-valuenow', Math.round(currentPercent));
+      }
+
+      function updateFromClientX(clientX) {
+        const rect = container.getBoundingClientRect();
+        const x = clientX - rect.left;
+        setSlider((x / rect.width) * 100);
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        updateFromClientX(e.clientX);
+        container.setPointerCapture(e.pointerId);
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      container.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        try { container.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      handle.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') setSlider(currentPercent - 4);
+        if (e.key === 'ArrowRight') setSlider(currentPercent + 4);
+      });
+    })();
+
+    // 2. Interactive QA Defect Spotting Inspector
+    (function initDefectInspector() {
+      const defects = [
+        {
+          num: '1',
+          title: 'Edge Bleeding & Mask Haloing',
+          severity: 'Severity: High',
+          verdict: 'Rejected — Flagged for manual mask refinement',
+          observation: "Bright 4–6px fringe visible along the subject's hair and shoulder contour from an automated background removal pass against a darker backdrop.",
+          recommendation: 'Contract selection mask by 1–2px, apply subtle color decontamination, and feather hair edges naturally to match ambient light.'
+        },
+        {
+          num: '2',
+          title: 'Inconsistent Light & Cast Shadow',
+          severity: 'Severity: High',
+          verdict: 'Rejected — Re-render ground shadow direction',
+          observation: 'Primary key light originates from upper-left, yet the ground contact shadow falls directly underneath/left instead of extending toward the lower-right.',
+          recommendation: 'Paint directional soft contact shadow aligned with the key-light vector and add ambient occlusion where the subject meets the floor.'
+        },
+        {
+          num: '3',
+          title: 'Distorted Geometry / AI Texture',
+          severity: 'Severity: Critical',
+          verdict: 'Rejected — Severe structural artifact detected',
+          observation: 'Held prop exhibits warped perspective lines and unnatural edge smoothing typical of generative inpainting mismatches.',
+          recommendation: 'Mask and regenerate affected region using tighter structural guidance, or replace with a clean rectilinear vector/photo asset.'
+        },
+        {
+          num: '4',
+          title: 'Compression Artifacts & Banding',
+          severity: 'Severity: Medium',
+          verdict: 'Needs Revision — Smooth gradient & export quality',
+          observation: 'Visible stepped posterization (color banding) appears across the smooth dark-blue sky gradient in the upper-right quadrant.',
+          recommendation: 'Apply 1–2% monochromatic dither/noise to the gradient layer and export at higher bit-depth/quality setting to prevent JPEG macro-blocking.'
+        }
+      ];
+
+      const markers = document.querySelectorAll('.defect-marker');
+      const tabs = document.querySelectorAll('.qa-tab');
+      const elNum = document.getElementById('qaDefectNum');
+      const elTitle = document.getElementById('qaDefectTitle');
+      const elSeverity = document.getElementById('qaSeverityBadge');
+      const elVerdict = document.getElementById('qaVerdictText');
+      const elObs = document.getElementById('qaObservation');
+      const elRec = document.getElementById('qaRecommendation');
+
+      function selectDefect(index) {
+        const d = defects[index];
+        if (!d) return;
+
+        elNum.textContent = d.num;
+        elTitle.textContent = d.title;
+        elSeverity.textContent = d.severity;
+        elVerdict.textContent = d.verdict;
+        elObs.textContent = d.observation;
+        elRec.textContent = d.recommendation;
+
+        markers.forEach((m, i) => {
+          m.classList.toggle('active', i === index);
+        });
+        tabs.forEach((t, i) => {
+          if (i === index) {
+            t.className = 'qa-tab py-1.5 rounded-lg bg-sky-500/20 border border-sky-500/50 text-sky-300 text-xs font-semibold cursor-pointer';
+          } else {
+            t.className = 'qa-tab py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold hover:bg-slate-700 cursor-pointer';
+          }
+        });
+      }
+
+      markers.forEach((m) => {
+        m.addEventListener('click', () => selectDefect(Number(m.dataset.defect)));
+      });
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => selectDefect(Number(t.dataset.defect)));
+      });
+    })();
+  </script>
+</body>
+</html>
